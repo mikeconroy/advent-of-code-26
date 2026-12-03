@@ -8,14 +8,18 @@ import (
 
 func TestDay1Part1(t *testing.T) {
 	input := utils.ReadFileIntoSlice("input_test")
-	if part1(input) != "3" {
-		t.Fatal("Day 1 - Part 1 output should be 3")
+	expected := "186276"
+	result := part1(input)
+	if result != expected {
+		t.Fatal("Day X - Part 1 output should be", expected, "but got", result)
 	}
 }
 
 func TestDay1Part2(t *testing.T) {
 	input := utils.ReadFileIntoSlice("input_test")
-	if part2(input) != "6" {
-		t.Fatal("Day 1 - Part 2 output should be 6")
+	expected := "193050"
+	result := part2(input)
+	if result != expected {
+		t.Fatal("Day X - Part 1 output should be", expected, "but got", result)
 	}
 }
