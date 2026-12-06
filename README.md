@@ -1,4 +1,6 @@
-# Advent of Code 2025
+# Advent of Code 2026
+
+Input files are no longer part of the repo. Grab your own input from adventofcode.com and add it in a file named `input` under the appropriate day's directory. E.g. `day1/input`.
 
 ### Run All Days
 `go run ./`
