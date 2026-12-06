@@ -34,7 +34,11 @@ func TestDay3Part2(t *testing.T) {
 		expected string
 	}{
 		{
-			input:    []string{"#######", "#######", "#######", "#######", "#######"},
+			input:    []string{"....#..", ".......", "#......", ".......", "......#", ".......", "..#...."},
+			expected: "1",
+		},
+		{
+			input:    []string{"#######", "#######", "#######", "#######", "#######", "#######", "#######"},
 			expected: "196",
 		},
 		{
@@ -44,9 +48,9 @@ func TestDay3Part2(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		result := part1(tt.input)
+		result := part2(tt.input)
 		if result != tt.expected {
-			t.Error("Day 3 - Part 1 output should be", tt.expected, "but got", result)
+			t.Error("Day 3 - Part 2 output should be", tt.expected, "but got", result)
 		}
 	}
 

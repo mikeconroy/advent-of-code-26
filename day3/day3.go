@@ -35,10 +35,43 @@ func part1(input []string) string {
 			}
 		}
 	}
-
 	return fmt.Sprint(squaresFound)
 }
 
+type Point struct {
+	x, y int
+}
+
+type Grid map[Point]bool
+
 func part2(input []string) string {
-	return fmt.Sprint(0)
+	squaresFound := 0
+	g := make(Grid)
+	toCheck := make(Grid)
+	for y := 0; y < len(input); y++ {
+		for x := 0; x < len(input[y]); x++ {
+			if input[y][x] == '#' {
+				g[Point{x, y}] = true
+				toCheck[Point{x, y}] = true
+			}
+		}
+	}
+
+	// Loop round each point (p1) and then loop round remaining points to find p2.
+	// Calculate the distance between p1 & p2 and work out where p3 & p4 would be to form a square.
+	// If p3 & p4 exist then we have found a square.
+	for p1, _ := range g {
+		delete(toCheck, p1)
+		for p2 := range toCheck {
+			xDist := p2.x - p1.x
+			yDist := p2.y - p1.y
+			p3 := Point{p2.x + yDist, p2.y - xDist}
+			p4 := Point{p3.x - xDist, p3.y - yDist}
+			// Check p3 & p4 are valid points
+			if toCheck[p3] && toCheck[p4] {
+				squaresFound++
+			}
+		}
+	}
+	return fmt.Sprint(squaresFound)
 }
