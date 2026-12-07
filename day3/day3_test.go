@@ -28,7 +28,6 @@ func TestDay3Part1(t *testing.T) {
 }
 
 func TestDay3Part2(t *testing.T) {
-
 	tests := []struct {
 		input    []string
 		expected string
@@ -53,5 +52,4 @@ func TestDay3Part2(t *testing.T) {
 			t.Error("Day 3 - Part 2 output should be", tt.expected, "but got", result)
 		}
 	}
-
 }

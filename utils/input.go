@@ -6,12 +6,12 @@ import (
 )
 
 func ReadFileIntoSlice(fileName string) []string {
-
 	data, err := os.ReadFile(fileName)
 	if err != nil {
 		panic(err)
 	}
-	input := strings.Split(string(data), "\n")
+	trimmedData := strings.TrimRight(string(data), "\r\n")
+	input := strings.Split(trimmedData, "\n")
 
 	return input
 }

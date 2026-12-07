@@ -2,24 +2,42 @@ package dayX
 
 import (
 	"testing"
-
-	"github.com/mikeconroy/advent-of-code-26/utils"
 )
 
 func TestDayXPart1(t *testing.T) {
-	input := utils.ReadFileIntoSlice("input_test")
-	expected := "0"
-	result := part1(input)
-	if result != expected {
-		t.Fatal("Day X - Part 1 output should be", expected, "but got", result)
+	tests := []struct {
+		input    []string
+		expected string
+	}{
+		{
+			input:    []string{"ABCDEF"},
+			expected: "0",
+		},
+	}
+
+	for _, tt := range tests {
+		result := part1(tt.input)
+		if result != tt.expected {
+			t.Error("Day X - Part 1 output should be", tt.expected, "but got", result)
+		}
 	}
 }
 
 func TestDayXPart2(t *testing.T) {
-	input := utils.ReadFileIntoSlice("input_test")
-	expected := "0"
-	result := part2(input)
-	if result != expected {
-		t.Fatal("Day X - Part 2 output should be", expected, "but got", result)
+	tests := []struct {
+		input    []string
+		expected string
+	}{
+		{
+			input:    []string{"ABCDEF"},
+			expected: "0",
+		},
+	}
+
+	for _, tt := range tests {
+		result := part1(tt.input)
+		if result != tt.expected {
+			t.Error("Day X - Part 2 output should be", tt.expected, "but got", result)
+		}
 	}
 }
