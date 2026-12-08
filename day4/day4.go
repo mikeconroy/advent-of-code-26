@@ -28,13 +28,12 @@ func getMinimumInstructions(barcode string) int {
 		chars[idx] = rune(c[0])
 		idx++
 	}
-	fmt.Println(chars)
+	// fmt.Println(chars)
 
 	for i := len(chars); i <= len(barcode); i++ {
-		fmt.Println("Getting Permutations for", chars, i)
+		// fmt.Println("Finding Instructions for", chars, i)
 
 		if findValidInstruction(chars, make([]rune, i), 0, i, barcode) {
-			fmt.Println("Instruction found for", barcode, i)
 			return i
 		}
 	}
@@ -42,6 +41,23 @@ func getMinimumInstructions(barcode string) int {
 	return 0
 }
 
+// This is repeatedly checking similar permutations at each depth.
+// Can be optimised by removing early permutations that are not possible.
+// e.g. For Barcode "?rvo??"
+// The instruction can never start "rv": r will appear every 2 chars (length of instruction).
+// "rxrxrxr" != "XXvXXX" - We can validate this before continuing into further permutations.
+// "????rvor?"
+// rvo - Each letter repeats every 3 times.
+// rvorvorvo
+// rvor - No need to check these permutations either where the pattern repeats.
+// However - rvoro is a valid permutation.
+
+// if our maxLength is 18 we can pre-calculate whether a permutation may be valid before we reach 18 chars.
+// Check currChar at barcode every idx*18 chars
+// E.g. if idx == 0 then check barcode[0], barcode[18], barcode[36]...
+//
+//	if any of these are not valid then currChar cannot go at idx 0 and there is no point checking further permutations on this char.
+//	This info can also be cached from earlier runs so it isn't re-checked at every depth.
 func findValidInstruction(cSet []rune, curInstruction []rune, idx, maxLength int, barcode string) bool {
 	// fmt.Println("getPermutations", barcode, curInstruction, idx, maxLength)
 	if idx == maxLength {
@@ -60,15 +76,30 @@ func findValidInstruction(cSet []rune, curInstruction []rune, idx, maxLength int
 		}
 	} else {
 		for _, c := range cSet {
-			newInstruction := curInstruction
-			newInstruction[idx] = rune(c)
-			// fmt.Println(curInstruction, newInstruction)
-			if findValidInstruction(cSet, newInstruction, idx+1, maxLength, barcode) {
-				return true
+			if charIsValidAt(barcode, c, idx, maxLength) {
+				newInstruction := curInstruction
+				newInstruction[idx] = c
+				if findValidInstruction(cSet, newInstruction, idx+1, maxLength, barcode) {
+					return true
+				}
 			}
 		}
 	}
 	return false
+}
+
+func charIsValidAt(barcode string, c rune, pos int, repeatsEvery int) bool {
+	// fmt.Println(barcode, string(c), pos, repeatsEvery)
+	newPos := pos
+	for newPos < len(barcode) {
+		barcodeChar := rune(barcode[newPos])
+		if barcodeChar != '?' && barcodeChar != c {
+			return false
+		}
+		newPos += repeatsEvery
+	}
+	return true
+
 }
 
 func isValidInstruction(barcode string, instruction []rune) bool {
