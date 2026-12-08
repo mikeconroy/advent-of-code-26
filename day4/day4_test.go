@@ -7,32 +7,32 @@ import (
 func TestDay4GetMinimumInstructions(t *testing.T) {
 	tests := []struct {
 		barcode     string
-		instruction string
+		instruction []rune
 		expected    bool
 	}{
 		{
 			barcode:     "rgbrgbrgb",
-			instruction: "rgb",
+			instruction: []rune{'r', 'g', 'b'},
 			expected:    true,
 		},
 		{
 			barcode:     "rgbrgbrgb",
-			instruction: "r",
+			instruction: []rune{'r'},
 			expected:    false,
 		},
 		{
 			barcode:     "o??v???y",
-			instruction: "ovyvo",
+			instruction: []rune{'o', 'v', 'y', 'v', 'o'},
 			expected:    true,
 		},
 		{
 			barcode:     "o??v???y",
-			instruction: "ovy",
+			instruction: []rune{'o', 'v', 'y'},
 			expected:    false,
 		},
 		{
 			barcode:     "bo",
-			instruction: "bo",
+			instruction: []rune{'b', 'o'},
 			expected:    true,
 		},
 	}

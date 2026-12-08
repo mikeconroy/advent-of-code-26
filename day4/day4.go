@@ -18,20 +18,22 @@ func getMinimumInstructions(barcode string) int {
 			cSet[string(c)] = true
 		}
 	}
-	if len(cSet) == 0 || len(cSet) == 1 {
+	if len(cSet) <= 1 {
 		return 1
 	}
 
-	chars := make([]string, len(cSet))
+	chars := make([]rune, len(cSet))
 	idx := 0
 	for c, _ := range cSet {
-		chars[idx] = c
+		chars[idx] = rune(c[0])
 		idx++
 	}
+	fmt.Println(chars)
 
 	for i := len(chars); i <= len(barcode); i++ {
-		fmt.Println("Getting Permutations for", cSet, i)
-		if getPermutations(chars, "", i, barcode) {
+		fmt.Println("Getting Permutations for", chars, i)
+
+		if findValidInstruction(chars, make([]rune, i), 0, i, barcode) {
 			fmt.Println("Instruction found for", barcode, i)
 			return i
 		}
@@ -40,26 +42,28 @@ func getMinimumInstructions(barcode string) int {
 	return 0
 }
 
-func getPermutations(cSet []string, curString string, maxLength int, barcode string) bool {
-	// fmt.Println("getPermutations", barcode, curString, len(curString), maxLength)
-
-	if len(curString) == maxLength {
-		if isValidInstruction(barcode, curString) {
+func findValidInstruction(cSet []rune, curInstruction []rune, idx, maxLength int, barcode string) bool {
+	// fmt.Println("getPermutations", barcode, curInstruction, idx, maxLength)
+	if idx == maxLength {
+		// fmt.Println("VALIDATING INSTRUCTION:", curInstruction, idx, maxLength)
+		if isValidInstruction(barcode, curInstruction) {
 			return true
 		}
 		return false
 	}
 
-	if barcode[len(curString)] != '?' {
-		newString := curString + string(barcode[len(curString)])
-		// fmt.Println(newString)
-		if getPermutations(cSet, newString, maxLength, barcode) {
+	if barcode[idx] != '?' {
+		newInstruction := curInstruction
+		newInstruction[idx] = rune(barcode[idx])
+		if findValidInstruction(cSet, newInstruction, idx+1, maxLength, barcode) {
 			return true
 		}
 	} else {
 		for _, c := range cSet {
-			newString := curString + c
-			if getPermutations(cSet, newString, maxLength, barcode) {
+			newInstruction := curInstruction
+			newInstruction[idx] = rune(c)
+			// fmt.Println(curInstruction, newInstruction)
+			if findValidInstruction(cSet, newInstruction, idx+1, maxLength, barcode) {
 				return true
 			}
 		}
@@ -67,13 +71,13 @@ func getPermutations(cSet []string, curString string, maxLength int, barcode str
 	return false
 }
 
-func isValidInstruction(barcode, instruction string) bool {
+func isValidInstruction(barcode string, instruction []rune) bool {
 	lenInst := len(instruction)
 	for i, c := range barcode {
 		if c == '?' {
 			continue
 		}
-		if rune(instruction[i%lenInst]) != c {
+		if instruction[i%lenInst] != c {
 			return false
 		}
 	}
