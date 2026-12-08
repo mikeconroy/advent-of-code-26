@@ -35,7 +35,7 @@ func TestDayXPart2(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		result := part1(tt.input)
+		result := part2(tt.input)
 		if result != tt.expected {
 			t.Error("Day X - Part 2 output should be", tt.expected, "but got", result)
 		}

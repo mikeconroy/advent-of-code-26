@@ -22,32 +22,49 @@ func getMinimumInstructions(barcode string) int {
 		return 1
 	}
 
-	for i := len(cSet); i <= len(barcode); i++ {
-		perms := make([]string, 0)
-		perms = getPermutations(cSet, "", i, perms)
-		for _, instruction := range perms {
-			if isValidInstruction(barcode, instruction) {
-				return i
-			}
+	chars := make([]string, len(cSet))
+	idx := 0
+	for c, _ := range cSet {
+		chars[idx] = c
+		idx++
+	}
+
+	for i := len(chars); i <= len(barcode); i++ {
+		fmt.Println("Getting Permutations for", cSet, i)
+		if getPermutations(chars, "", i, barcode) {
+			fmt.Println("Instruction found for", barcode, i)
+			return i
 		}
 	}
 	fmt.Println("ERROR - NO VALID INSTRUCTION FOUND FOR BARCODE:", barcode, "WITH CHARS:", cSet)
 	return 0
 }
 
-func getPermutations(cSet map[string]bool, curString string, maxLength int, perms []string) []string {
+func getPermutations(cSet []string, curString string, maxLength int, barcode string) bool {
+	// fmt.Println("getPermutations", barcode, curString, len(curString), maxLength)
+
 	if len(curString) == maxLength {
-		perms = append(perms, curString)
-		return perms
+		if isValidInstruction(barcode, curString) {
+			return true
+		}
+		return false
 	}
 
-	for c := range cSet {
-		newString := curString + c
-		// perms = append(getPermutations(cSet, newString, maxLength, perms))
-		perms = getPermutations(cSet, newString, maxLength, perms)
-
+	if barcode[len(curString)] != '?' {
+		newString := curString + string(barcode[len(curString)])
+		// fmt.Println(newString)
+		if getPermutations(cSet, newString, maxLength, barcode) {
+			return true
+		}
+	} else {
+		for _, c := range cSet {
+			newString := curString + c
+			if getPermutations(cSet, newString, maxLength, barcode) {
+				return true
+			}
+		}
 	}
-	return perms
+	return false
 }
 
 func isValidInstruction(barcode, instruction string) bool {
@@ -72,5 +89,10 @@ func part1(input []string) string {
 }
 
 func part2(input []string) string {
-	return fmt.Sprint(0)
+	giantBarcode := ""
+	for _, barcode := range input {
+		giantBarcode += barcode
+	}
+	result := getMinimumInstructions(giantBarcode)
+	return fmt.Sprint(result)
 }

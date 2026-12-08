@@ -96,13 +96,13 @@ func TestDay4Part2(t *testing.T) {
 		expected string
 	}{
 		{
-			input:    []string{"ABCDEF"},
-			expected: "0",
+			input:    []string{"rro??", "?g", "?g???", "??r?????", "??g?", "??", "yy?v?o", "???v", "b?g??", "?y??v?or", "????r?o", "??", "?????", "?r??v?r"},
+			expected: "16",
 		},
 	}
 
 	for _, tt := range tests {
-		result := part1(tt.input)
+		result := part2(tt.input)
 		if result != tt.expected {
 			t.Error("Day 4 - Part 2 output should be", tt.expected, "but got", result)
 		}
