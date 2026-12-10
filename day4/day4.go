@@ -32,7 +32,6 @@ func getMinimumInstructions(barcode string) int {
 
 	for i := len(chars); i <= len(barcode); i++ {
 		// fmt.Println("Finding Instructions for", chars, i)
-
 		if findValidInstruction(chars, make([]rune, i), 0, i, barcode) {
 			return i
 		}
@@ -41,23 +40,13 @@ func getMinimumInstructions(barcode string) int {
 	return 0
 }
 
-// This is repeatedly checking similar permutations at each depth.
-// Can be optimised by removing early permutations that are not possible.
-// e.g. For Barcode "?rvo??"
-// The instruction can never start "rv": r will appear every 2 chars (length of instruction).
-// "rxrxrxr" != "XXvXXX" - We can validate this before continuing into further permutations.
-// "????rvor?"
-// rvo - Each letter repeats every 3 times.
-// rvorvorvo
-// rvor - No need to check these permutations either where the pattern repeats.
-// However - rvoro is a valid permutation.
-
-// if our maxLength is 18 we can pre-calculate whether a permutation may be valid before we reach 18 chars.
-// Check currChar at barcode every idx*18 chars
+// If our maxLength is 18 we can pre-calculate whether a permutation may be valid before we reach 18 chars.
+// Check currChar at barcode every idx+18 chars
 // E.g. if idx == 0 then check barcode[0], barcode[18], barcode[36]...
 //
-//	if any of these are not valid then currChar cannot go at idx 0 and there is no point checking further permutations on this char.
-//	This info can also be cached from earlier runs so it isn't re-checked at every depth.
+// if any of these are not valid then currChar cannot go at idx 0 and there is no point checking further permutations on this char.
+//
+// This info can also be cached from earlier runs so it isn't re-checked at every depth.
 func findValidInstruction(cSet []rune, curInstruction []rune, idx, maxLength int, barcode string) bool {
 	// fmt.Println("getPermutations", barcode, curInstruction, idx, maxLength)
 	if idx == maxLength {
