@@ -41,34 +41,19 @@ func getReplaceFunc(a, b int) func(int) int {
 	}
 }
 
-var isOct = false
-
-// If it's already an Octal we convert back to base 10
 func convertOct(initialValue int) int {
 	newVal := 0
-	base := 1
-	if isOct {
-		octVal := initialValue
-		for octVal > 0 {
-			lastDigit := octVal % 10
-			newVal += lastDigit * base
-			octVal /= 10
-			base *= 8
-		}
-	} else {
-		quotient := initialValue
-		vals := make([]int, 0)
-		for quotient > 0 {
-			vals = append(vals, quotient%8)
-			quotient /= 8
-		}
-		for idx := len(vals); idx > 0; idx-- {
-			newVal *= 10
-			newVal += vals[idx-1]
-		}
+	quotient := initialValue
+	vals := make([]int, 0)
+	for quotient > 0 {
+		vals = append(vals, quotient%8)
+		quotient /= 8
+	}
+	for idx := len(vals); idx > 0; idx-- {
+		newVal *= 10
+		newVal += vals[idx-1]
 	}
 
-	isOct = !isOct
 	return newVal
 }
 
@@ -76,9 +61,57 @@ func backspace(initialValue int) int {
 	return initialValue / 10
 }
 
-func part1(input []string) string {
+type button func(int) int
 
-	return fmt.Sprint(0)
+func parseButtons(input string) []button {
+	btnS := strings.Split(input, " ")
+	buttons := make([]button, len(btnS))
+
+	for i, s := range btnS {
+		var fun button
+		if strings.Contains(s, "oct") {
+			fun = convertOct
+		} else if strings.Contains(s, "bksp") {
+			fun = backspace
+		} else if strings.Contains(s, "*") {
+			multiplyBy := int(s[2]) - 48
+			fun = getMultiplyFunc(multiplyBy)
+		} else if strings.Contains(s, "/") {
+			divideBy := int(s[2]) - 48
+			fun = getDivideFunc(divideBy)
+		} else if strings.Contains(s, "->") {
+			a := int(s[1]) - 48
+			b := int(s[4]) - 48
+			fun = getReplaceFunc(a, b)
+		} else {
+			val := int(s[1]) - 48
+			fun = getAppendFunc(val)
+		}
+		buttons[i] = fun
+	}
+	return buttons
+}
+
+func part1(input []string) string {
+	buttons := parseButtons(input[0])
+	possibleVals := make(map[int]bool)
+	// 3 Button Presses
+	for _, press1 := range buttons {
+		press1Result := press1(0)
+		for _, press2 := range buttons {
+			press2Result := press2(press1Result)
+			for _, press3 := range buttons {
+				display := press3(press2Result)
+				possibleVals[display] = true
+			}
+		}
+	}
+
+	result := 0
+	for k := range possibleVals {
+		result += k
+	}
+	return fmt.Sprint(result)
 }
 
 func part2(input []string) string {

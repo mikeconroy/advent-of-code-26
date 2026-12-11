@@ -13,13 +13,15 @@ func TestDay5ConvertOct(t *testing.T) {
 		t.Error("Day 5 - convertOct returned the wrong value. Expected", expected, "but got", result)
 	}
 
-	input = 16612
-	expected = 7562
+	input = 9
+	expected = 13
 	result = convertOct(input)
+	result = convertOct(result)
 
 	if result != expected {
-		t.Error("Day 5 - convertOct (back to base 10) returned the wrong value. Expected", expected, "but got", result)
+		t.Error("Day 5 - convertOct to base 10) returned the wrong value. Expected", expected, "but got", result)
 	}
+
 }
 
 func TestDay5Part1(t *testing.T) {
@@ -39,6 +41,7 @@ func TestDay5Part1(t *testing.T) {
 			t.Error("Day 5 - Part 1 output should be", tt.expected, "but got", result)
 		}
 	}
+
 }
 
 func TestDay5Part2(t *testing.T) {
@@ -47,8 +50,8 @@ func TestDay5Part2(t *testing.T) {
 		expected string
 	}{
 		{
-			input:    []string{"ABCDEF"},
-			expected: "0",
+			input:    []string{"[9] [*9] [/2] [1->9] [oct] [bksp]"},
+			expected: "35332647",
 		},
 	}
 
