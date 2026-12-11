@@ -115,5 +115,29 @@ func part1(input []string) string {
 }
 
 func part2(input []string) string {
-	return fmt.Sprint(0)
+	buttons := parseButtons(input[0])
+	vals := make(map[int]bool)
+	vals[0] = true
+	valsToCheck := make([]int, 1)
+	valsToCheck[0] = 0
+	for len(valsToCheck) > 0 {
+		display := valsToCheck[0]
+		for _, button := range buttons {
+			newVal := button(display)
+			if newVal < 10000 {
+				if vals[newVal] {
+					continue
+				} else {
+					valsToCheck = append(valsToCheck, newVal)
+					vals[newVal] = true
+				}
+			}
+		}
+		valsToCheck = valsToCheck[1:]
+	}
+	result := 0
+	for val := range vals {
+		result += val
+	}
+	return fmt.Sprint(result)
 }
